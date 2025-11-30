@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_enhancement_action_server" model="ir.actions.server">
+        <field name="name">Mark Deadline Extended by 3 Days</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.extend_deadline()
+        </field>
+    </record>
+
+</odoo>

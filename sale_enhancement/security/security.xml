@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sales_admins" model="res.groups">
+        <field name="name">Sales Manager</field>
+    </record>
+
+    <record id="sales_userrs" model="res.groups">
+        <field name="name">Sales User</field>
+    </record>
+    
+
+
+</odoo>

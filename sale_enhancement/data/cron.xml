@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_enhancement_overdue_cron" model="ir.cron">
+        <field name="name">Overdue Check Cron</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="state">code</field>
+        <field name="code">model._overdue_cron()</field>
+    </record>
+
+</odoo>

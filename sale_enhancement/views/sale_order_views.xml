@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_enhancement_order_view" model="ir.ui.view">
+        <field name="name">sale.enhancement.order.view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="extra_info" string="Extra Info">
+                    <group>
+                        <field name="delivery_deadline"  />
+                        <field name="priority_level" />
+                        <field name="customer_rating" />
+                        <field name="is_deadline_overdue" readonly="1" />
+                        <field name="deadline_delay_days" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="sale_enhancement_order_view_tree" model="ir.ui.view">
+        <field name="name">sale.enhancement.order.view.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding" />
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger" >is_deadline_overdue</attribute>
+                <attribute name="decoration-success" >priority_level == 'low'</attribute>
+                <attribute name="decoration-warning" >priority_level == 'high'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+
+
+    <record id="portal_my_quotations_inherit" model="ir.ui.view">
+        <field name="name">sale.order.portal.my.quotations.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <!-- Priority Filters -->
+                <separator string="Priority"/>
+                <filter name="priority_high" string="High" domain="[('priority_level', '=', 'high')]"/>
+                <filter name="priority_medium" string="Medium" domain="[('priority_level', '=', 'medium')]"/>
+                <filter name="priority_low" string="Low" domain="[('priority_level', '=', 'low')]"/>
+                
+                <!-- Overdue Filter -->
+                <separator string="Status"/>
+                <filter name="overdue" string="Overdue" 
+                        domain="[('delivery_deadline', '&lt;', context_today()), ('state', 'not in', ('sale', 'done'))]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+</odoo>
